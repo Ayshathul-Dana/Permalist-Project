@@ -1,0 +1,51 @@
+<%- include('partials/header.ejs'); -%>
+
+  <div class="box" id="heading">
+    <h1>
+      <%= listTitle %>
+    </h1>
+  </div>
+  <div class="box">
+    <% for(let item of listItems){%>
+      <div class="item">
+        <form action="/delete" method="post">
+          <input type="checkbox" onchange="this.form.submit()" name="deleteItemId" value="<%= item.id %>">
+        </form>
+
+        <p id="title<%=item.id%>">
+          <%= item.title %>
+        </p>
+
+        <form class="edit" action="/edit" method="post">
+          <input type="hidden" name="updatedItemId" value="<%= item.id %>">
+          <input id="input<%=item.id%>" type="text" name="updatedItemTitle" value="<%= item.title %>" autocomplete="off"
+            autofocus="true" hidden="true" />
+          <button id="done<%=item.id%>" class="edit" type="submit" hidden><img class="icon"
+              src="/assets/icons/check-solid.svg" alt="tick image"></button>
+        </form>
+      <button id="edit<%=item.id%>" class="edit" onclick="handler('<%=item.id%>')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="icon" width="20" height="20" fill="#8ca6ef">
+           <path d="M362.7 19.3c25-25 65.5-25 90.5 0l39.5 39.5c25 25 25 65.5 
+            0 90.5l-278 278c-6 6-13.3 10.4-21.4 12.9l-114 38c-15.4 5.1-31.9-6.9-29.5-23.1l16.4-112.7c1.2-8.1 
+            5.1-15.7 11-21.5l278-278zM425.4 86.6L157.3 354.7c-.9 .9-1.5 2-1.7 3.2L144 421.1l63.2-11.6c1.2-.2 
+            2.3-.8 3.2-1.7L478.6 139c6.2-6.2 6.2-16.4 0-22.6l-30.6-30.6c-6.2-6.2-16.4-6.2-22.6 0z"/>
+        </svg>
+      </button>
+  </div>
+      <% } %>
+
+        <form class="item" action="/add" method="post">
+          <input type="text" name="newItem" placeholder="New Item" autocomplete="off" autofocus="true" />
+          <button class="add" type="submit" name="list" value=<%=listTitle %> >+</button>
+        </form>
+  </div>
+
+  <script>
+    function handler(id) {
+      document.getElementById("title" + id).setAttribute("hidden", true)
+      document.getElementById("edit" + id).setAttribute("hidden", true)
+      document.getElementById("done" + id).removeAttribute("hidden")
+      document.getElementById("input" + id).removeAttribute("hidden")
+    }
+  </script>
+  <%- include('partials/footer.ejs'); -%>
